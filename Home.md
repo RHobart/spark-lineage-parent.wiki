@@ -1,6 +1,6 @@
 # 步骤如下:
 1. 将sparkLineageImpl.scala 添加到工程中的任何一个位置
-2. 实例化一个对象,需要传入两个参数有,分别为:(DataFrame,SparkSession)
+2. 实例化一个对象：
 3. 调用对象中的commonRslt或者prettyRslt方法就可以获取到字段的字段端到端的关系图
 
 # 测试样例一：
@@ -10,9 +10,9 @@
 
 `val df = spark.sql("select * from uuu")`
 
-`val tx = new sparkLineageImpl(df,spark)`
+`val tx = new sparkLineageImplV1(spark)`
 
-`print(tx.commRslt())`
+`print(tx.commRslt(df))`
 
 
 
@@ -29,10 +29,10 @@
 
 `val df2 = spark.sql("""select * from (select * from tx union all select * from tx2) tmp""")`
 
-`val tx2 = new sparkLineageImpl(df2,spark)`
+`val tx2 = new sparkLineageImplV1(spark)`
 
-`print(tx2.getRslt())`
-`print(tx2.prettyRslt())`
+`print(tx2.getRslt(df2))`
+`print(tx2.prettyRslt(df2))`
 
 # 结果如下：
 `Map(id#12 -> List((_1#8,tx)), score#13 -> List((_2#9,tx)))`
