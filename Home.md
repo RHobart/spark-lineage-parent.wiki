@@ -31,7 +31,6 @@
 
 `val tx2 = new sparkLineageImplV1(spark)`
 
-`print(tx2.getRslt(df2))`
 `print(tx2.prettyRslt(df2))`
 
 # 结果如下：
