@@ -9,7 +9,7 @@ val dfx = spark.sql("select * from view2")
 val ret = new sparkLineageImplV1(spark).prettyRslt(dfx)
 
 # 输出结果:
-{"name":[["_2","view2"]],"id":[["_1","view2"]],"score":[["_3","view2"]]}
+<pre><code>{"name":[["_2","view2"]],"id":[["_1","view2"]],"score":[["_3","view2"]]}</code></pre>
 
 # 测试样例二：
 val srcDf = spark.read.format("csv").option("sep",",").schema(Encoders.product[schemas].schema).load("testFile.txt")
@@ -19,7 +19,7 @@ val ret = new sparkLineageImplV1(spark).prettyRslt(df)
 println(ret)
 
 # 输出结果：
-{"name":[["name","view3"]],"id":[["id","view3"]],"score":[["score","view3"]]}
+<pre><code>{"name":[["name","view3"]],"id":[["id","view3"]],"score":[["score","view3"]]}</code></pre>
 
 # testFile.txt 数据样例如下：
 1,test1,92.6
