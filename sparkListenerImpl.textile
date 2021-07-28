@@ -1,0 +1,10 @@
+## sparkListenerImpl 监听器的使用
+
+1. 将sparkListenerImpl.scala 添加到项目工程中，
+2. 创建SparkSession,并注册监听器
+<pre><code>spark.listenerManager.register(new sparkListenerImpl)</code></pre>
+3. 结果输出在日志当中，
+
+
+注意: 日志的相关信息需要自己去配置
+
