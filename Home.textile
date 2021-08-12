@@ -1,26 +1,4 @@
 # 步骤如下:
 1. 将sparkLineageImpl.scala 添加到工程中的任何一个位置
 2. 实例化一个对象：
-3. 调用对象中的commonRslt或者prettyRslt方法就可以获取到字段的字段端到端的关系图
-
-# 测试样例一：
-<pre><code>spark.createDataFrame(Seq((1,"xm",92.6))).toDF("id","name","score").as[schemas].createOrReplaceTempView("view2")
-val dfx = spark.sql("select * from view2")
-val ret = new sparkLineageImplV1(spark).prettyRslt(dfx)</code></pre>
-
-# 输出结果:
-<pre><code>{"name":[["_2","view2"]],"id":[["_1","view2"]],"score":[["_3","view2"]]}</code></pre>
-
-# 测试样例二：
-<pre><code>val srcDf = spark.read.format("csv").option("sep",",").schema(Encoders.product[schemas].schema).load("testFile.txt")
-srcDf.createOrReplaceTempView("view3")
-val df = spark.sql("""select * from view3""")
-val ret = new sparkLineageImplV1(spark).prettyRslt(df)
-println(ret)</code></pre>
-
-# 输出结果：
-<pre><code>{"name":[["name","view3"]],"id":[["id","view3"]],"score":[["score","view3"]]}</code></pre>
-
-# testFile.txt 数据样例如下：
-<pre><code>1,test1,92.6
-2.test2,93.9</code></pre>
+3. 调用对象中的prettyRslt或者prettyRsltV2方法就可以获取到字段的字段端到端的关系图
